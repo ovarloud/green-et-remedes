@@ -14,6 +14,18 @@ export const COURSES: readonly CourseMetadata[] = [
     iconName: 'HeartPulse',
   },
   {
+    id: 'acupression-reflexo',
+    title: "Golf de l'Acupression & Réflexologie",
+    shortTitle: 'Acupression & Réflexo',
+    subtitle: 'Points méridiens · Mains, pieds, tête & oreilles',
+    universe: 'health',
+    accentColor: '#2B6E68',
+    badgeLabel: 'Points & Méridiens',
+    description:
+      'Repérez visuellement où appuyer sur les mains, les pieds, la tête et les oreilles pour soulager les maux du quotidien.',
+    iconName: 'Hand',
+  },
+  {
     id: 'herboriste-aroma',
     title: "Golf de l'Herboriste & Aromathérapie",
     shortTitle: 'Herboriste & Aroma',
@@ -53,12 +65,12 @@ export const COURSES: readonly CourseMetadata[] = [
     id: 'grand-tour-provence',
     title: 'Grand Tour de Provence',
     shortTitle: 'Grand Tour (Mixte)',
-    subtitle: 'Le parcours signature · Santé & Jardin',
+    subtitle: 'Le parcours signature · Santé, Points & Jardin',
     universe: 'mixed',
     accentColor: '#C9A24D',
-    badgeLabel: 'Mixte 4 univers',
+    badgeLabel: 'Mixte 5 univers',
     description:
-      'Un 18 trous complet mêlant équitablement naturopathie humaine, herboristerie et jardins du Sud.',
+      'Un 18 trous complet mêlant équitablement naturopathie, acupression & réflexologie, herboristerie et jardins du Sud.',
     iconName: 'Sun',
   },
 ];

@@ -20,12 +20,13 @@ export default defineConfig(({ command }) => {
           'icons/icon-192.png',
           'icons/icon-512.png',
           'icons/maskable-512.png',
+          'anatomy/*.webp',
         ],
         manifest: {
           name: 'Le Green des Remèdes',
           short_name: 'Green Remèdes',
           description:
-            'Jeu de golf Par 72 (18 trous) en naturopathie pratique et jardinage du Sud de la France.',
+            'Jeu de golf Par 72 (18 trous) en naturopathie pratique, acupression visuelle et jardinage du Sud de la France.',
           theme_color: '#1B4D3E',
           background_color: '#F8F5EE',
           display: 'standalone',
@@ -57,7 +58,7 @@ export default defineConfig(({ command }) => {
           categories: ['games', 'education', 'lifestyle'],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+          globPatterns: ['**/*.{js,css,html,svg,png,webp,ico,webmanifest}'],
           navigateFallback: 'index.html',
           cleanupOutdatedCaches: true,
           runtimeCaching: [

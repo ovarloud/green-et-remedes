@@ -19,6 +19,7 @@ export const FULL_18_PARS: readonly ParValue[] = [...FRONT_9_PARS, ...BACK_9_PAR
 
 export const THEMATIC_COURSE_IDS: readonly ThematicCourseId[] = [
   'maux-quotidien',
+  'acupression-reflexo',
   'herboriste-aroma',
   'potager-verger-sud',
   'fleurs-massifs-sud',
@@ -95,6 +96,7 @@ export function generateRound(
   const usedIds = new Set<string>();
   const courseUsageCount: Record<ThematicCourseId, number> = {
     'maux-quotidien': 0,
+    'acupression-reflexo': 0,
     'herboriste-aroma': 0,
     'potager-verger-sud': 0,
     'fleurs-massifs-sud': 0,

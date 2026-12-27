@@ -14,6 +14,7 @@ import {
 import { formatRelativeToPar, getScoreTerm } from '../engine/scoring';
 import { getCourseById } from '../data/courses';
 import type { ActiveRoundState, StepOption } from '../types/game';
+import { AnatomyBoard } from './AnatomyBoard';
 import { GolfHoleSVG } from './GolfHoleSVG';
 
 interface HoleViewProps {
@@ -240,6 +241,18 @@ export function HoleView({
               </div>
             )}
 
+            {/* Interactive Human Anatomy Plate for Visual Acupressure QCM */}
+            {currentStep.anatomyPrompt && (
+              <AnatomyBoard
+                mode="quiz"
+                boardId={currentStep.anatomyPrompt.boardId}
+                instruction={currentStep.anatomyPrompt.instruction}
+                options={currentStep.options}
+                wrongOptionIds={wrongSet}
+                onSelectOption={onSelectOption}
+              />
+            )}
+
             {/* Answer Buttons */}
             <div className="space-y-2.5">
               {currentStep.options.map((opt, idx) => {
@@ -356,6 +369,15 @@ export function HoleView({
               </div>
 
               <div className="mt-4 space-y-3 text-sm leading-relaxed">
+                {currentCase.expertSheet.anatomyVisual && (
+                  <AnatomyBoard
+                    mode="solution"
+                    boardId={currentCase.expertSheet.anatomyVisual.boardId}
+                    pointIds={currentCase.expertSheet.anatomyVisual.pointIds}
+                    gestureTip={currentCase.expertSheet.anatomyVisual.gestureTip}
+                  />
+                )}
+
                 <div className="rounded-2xl bg-linen p-3.5 border border-border-soft">
                   <p className="text-xs font-bold uppercase tracking-wider text-fairway">
                     Protocole pratique

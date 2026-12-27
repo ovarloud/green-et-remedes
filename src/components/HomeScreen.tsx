@@ -3,6 +3,7 @@ import {
   Download,
   Flag,
   Flower2,
+  Hand,
   HeartPulse,
   Leaf,
   Play,
@@ -37,6 +38,7 @@ interface HomeScreenProps {
 
 const COURSE_ICONS: Record<CourseMetadata['iconName'], typeof HeartPulse> = {
   HeartPulse,
+  Hand,
   Leaf,
   Sprout,
   Flower2,

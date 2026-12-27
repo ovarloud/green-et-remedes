@@ -10,6 +10,7 @@ import type { CourseId } from '../../types/game';
 
 const ALL_COURSE_IDS: CourseId[] = [
   'maux-quotidien',
+  'acupression-reflexo',
   'herboriste-aroma',
   'potager-verger-sud',
   'fleurs-massifs-sud',
@@ -40,7 +41,7 @@ describe('Générateur de parcours Par 72 / Par 36', () => {
     expect(BACK_9_PARS.filter((p) => p === 5).length).toBe(2);
   });
 
-  it('génère exactement 18 trous Par 72 sans doublon pour les 5 golfs', () => {
+  it('génère exactement 18 trous Par 72 sans doublon pour les 6 golfs', () => {
     for (const courseId of ALL_COURSE_IDS) {
       const round = generateRound(courseId, 18, ALL_CASES, {}, seededRng(42));
       expect(round.length, courseId).toBe(18);
@@ -74,20 +75,19 @@ describe('Générateur de parcours Par 72 / Par 36', () => {
     const secondRound = generateRound('maux-quotidien', 18, ALL_CASES, seen, seededRng(20));
     const firstIds = new Set(firstRound.map((h) => h.id));
     const unseenCountInSecond = secondRound.filter((h) => !firstIds.has(h.id)).length;
-    // Sur 32 cas disponibles (dont 18 vus), exactement 14 cas inédits existent et DOIVENT tous sortir
     expect(unseenCountInSecond).toBe(14);
   });
 
-  it('équilibre les 4 univers thématiques sur le Grand Tour de Provence', () => {
+  it('équilibre les 5 univers thématiques sur le Grand Tour de Provence', () => {
     const round = generateRound('grand-tour-provence', 18, ALL_CASES, {}, seededRng(99));
     const counts: Record<string, number> = {};
     for (const hole of round) {
       counts[hole.courseId] = (counts[hole.courseId] ?? 0) + 1;
     }
-    expect(Object.keys(counts).length).toBe(4);
+    expect(Object.keys(counts).length).toBe(5);
     for (const value of Object.values(counts)) {
-      expect(value).toBeGreaterThanOrEqual(4);
-      expect(value).toBeLessThanOrEqual(5);
+      expect(value).toBeGreaterThanOrEqual(3);
+      expect(value).toBeLessThanOrEqual(4);
     }
   });
 });

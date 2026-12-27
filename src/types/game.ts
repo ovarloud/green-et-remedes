@@ -1,5 +1,6 @@
 export type ThematicCourseId =
   | 'maux-quotidien'
+  | 'acupression-reflexo'
   | 'herboriste-aroma'
   | 'potager-verger-sud'
   | 'fleurs-massifs-sud';
@@ -15,9 +16,46 @@ export type ApproachTag =
   | 'Aromathérapie'
   | 'Hygiène de vie'
   | 'Gestes doux'
+  | 'Acupression'
+  | 'Réflexologie'
   | 'Jardin naturel';
 
 export type HazardType = 'bunker' | 'rough' | 'water';
+
+export type AnatomyBoardId =
+  | 'hand-dorsal'
+  | 'hand-palm'
+  | 'foot-sole'
+  | 'foot-dorsal'
+  | 'foot-inner'
+  | 'head-face'
+  | 'head-neck'
+  | 'ear';
+
+export type AnatomyBodyGroup = 'mains' | 'pieds' | 'tete' | 'oreille';
+
+export interface AnatomyPointDef {
+  id: string;
+  boardId: AnatomyBoardId;
+  code: string;
+  name: string;
+  landmark: string;
+  x: number;
+  y: number;
+  mainBenefits: string;
+  gesture: string;
+  precaution: string;
+}
+
+export interface AnatomyBoardDef {
+  id: AnatomyBoardId;
+  title: string;
+  shortTitle: string;
+  bodyGroup: AnatomyBodyGroup;
+  imageUrl: string;
+  description: string;
+  points: AnatomyPointDef[];
+}
 
 export interface StepOption {
   id: string;
@@ -25,12 +63,17 @@ export interface StepOption {
   isCorrect: boolean;
   hazard?: HazardType;
   feedback: string;
+  anatomyPointId?: string;
 }
 
 export interface HoleStep {
   stepTitle: string;
   prompt: string;
   caddieHint: string;
+  anatomyPrompt?: {
+    boardId: AnatomyBoardId;
+    instruction?: string;
+  };
   options: StepOption[];
 }
 
@@ -40,6 +83,11 @@ export interface ExpertSheet {
   precaution: string;
   redFlag?: string;
   approaches: ApproachTag[];
+  anatomyVisual?: {
+    boardId: AnatomyBoardId;
+    pointIds: string[];
+    gestureTip: string;
+  };
 }
 
 export interface GolfCase {
@@ -64,7 +112,7 @@ export interface CourseMetadata {
   accentColor: string;
   badgeLabel: string;
   description: string;
-  iconName: 'HeartPulse' | 'Leaf' | 'Sprout' | 'Flower2' | 'Sun';
+  iconName: 'HeartPulse' | 'Hand' | 'Leaf' | 'Sprout' | 'Flower2' | 'Sun';
 }
 
 export interface HolePlayRecord {
